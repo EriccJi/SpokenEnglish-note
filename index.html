@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口语单词本 | SpokenEnglish-note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #E63946; --blue: #1565C0; --yellow: #FFD60A; --black: #111111;
+  --paper: #FFF8E7; --orange: #FF8C32;
+}
+body {
+  font-family: "ZCOOL KuaiLe", "Comic Sans MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background-color: var(--paper);
+  background-image: radial-gradient(#11111122 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+  color: var(--black);
+  line-height: 1.6;
+  padding: 12px;
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+header { text-align: center; position: relative; padding: 18px 8px 8px; }
+h1 { font-family: "Bangers", "ZCOOL KuaiLe", sans-serif; font-size: clamp(42px, 9vw, 72px); letter-spacing: 2px; color: var(--red); text-shadow: 3px 3px 0 var(--black); line-height: 1.05; }
+h1 span { color: var(--blue); }
+.subtitle { font-size: 18px; background: var(--yellow); display: inline-block; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); padding: 4px 12px; margin-top: 10px; transform: rotate(-1deg); }
+.pow { position: absolute; right: 6px; top: 2px; background: var(--yellow); color: var(--red); font-family: "Bangers", sans-serif; font-size: 30px; border: 3px solid var(--black); border-radius: 50%; width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; transform: rotate(12deg); box-shadow: 4px 4px 0 var(--black); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+nav button { font-family: inherit; font-size: 17px; padding: 8px 14px; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); background: #fff; cursor: pointer; border-radius: 8px; }
+nav button.active { background: var(--blue); color: #fff; }
+nav button:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--black); }
+section { display: none; }
+section.active { display: block; }
+.card { background: #fff; border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.card.blue { background: #E3F0FF; }
+.card.yellow { background: #FFF3B0; }
+.card.red { background: #FFE3E6; }
+h2 { font-size: 26px; margin-bottom: 10px; }
+h2 .en { font-family: "Bangers", sans-serif; color: var(--blue); letter-spacing: 1px; }
+label { display: block; font-weight: bold; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; font-family: inherit; font-size: 16px; padding: 10px; border: 3px solid var(--black); border-radius: 8px; background: #fff; }
+textarea { min-height: 90px; resize: vertical; }
+.btn { font-family: inherit; font-size: 17px; font-weight: bold; padding: 10px 18px; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); border-radius: 8px; cursor: pointer; background: var(--yellow); margin: 8px 6px 0 0; }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.red { background: var(--red); color: #fff; }
+.btn.orange { background: var(--orange); }
+.btn.small { font-size: 14px; padding: 6px 10px; box-shadow: 3px 3px 0 var(--black); }
+.btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--black); }
+.bubble { position: relative; background: #fff; border: 3px solid var(--black); border-radius: 16px; padding: 14px; margin: 12px 0; }
+.bubble:after { content: ""; position: absolute; left: 30px; bottom: -14px; border: 8px solid transparent; border-top-color: var(--black); }
+.bubble .zh { font-size: 24px; }
+.bubble .hint { color: #666; font-size: 14px; }
+.word { border: 3px solid var(--black); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #fff; box-shadow: 4px 4px 0 var(--black); }
+.word.mastered { background: #E8F5E9; }
+.word .term { font-family: "Bangers", "ZCOOL KuaiLe", sans-serif; font-size: 26px; color: var(--blue); }
+.word .ipa { color: #666; }
+.word .mean { font-size: 19px; }
+.word .ex { margin-top: 6px; background: var(--paper); border-left: 5px solid var(--orange); padding: 8px; }
+.tag { display: inline-block; font-size: 13px; border: 2px solid var(--black); padding: 1px 8px; border-radius: 20px; margin-right: 6px; background: var(--yellow); }
+.tag.listen { background: #B3E5FC; }
+.tag.mastered { background: #A5D6A7; }
+.chip { display: inline-block; border: 2px solid var(--black); border-radius: 20px; padding: 5px 10px; margin: 4px; cursor: pointer; background: #fff; }
+.chip.sel { background: var(--yellow); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.stat { text-align: center; border: 4px solid var(--black); box-shadow: 5px 5px 0 var(--black); border-radius: 12px; padding: 14px; background: #fff; }
+.stat .num { font-family: "Bangers", sans-serif; font-size: 44px; color: var(--red); }
+.stat .lbl { font-size: 16px; }
+.opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; font-family: inherit; font-size: 18px; border: 3px solid var(--black); border-radius: 8px; background: #fff; cursor: pointer; }
+.opt.correct { background: #A5D6A7; }
+.opt.wrong { background: #FFCDD2; }
+.answer { font-size: 20px; background: var(--yellow); border: 3px solid var(--black); padding: 10px; border-radius: 8px; margin-top: 10px; }
+.muted { color: #666; font-size: 14px; }
+footer { text-align: center; color: #666; font-size: 14px; padding: 16px 0 24px; }
+@media (max-width: 600px) {
+  .pow { width: 58px; height: 58px; font-size: 22px; }
+  .card { padding: 14px; }
+  h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="pow">POW!</div>
+  <h1>口语单词本 <span>Spoken English</span></h1>
+  <div class="subtitle">Discord 卡住的词，记下来，练到能说出口！</div>
+</header>
+
+<nav>
+  <button data-tab="add" class="active">⚡ 快速记词</button>
+  <button data-tab="book">📖 单词本</button>
+  <button data-tab="review">🎤 复习 <span id="dueBadge"></span></button>
+  <button data-tab="import">📥 Discord 导入</button>
+  <button data-tab="stats">📊 统计</button>
+</nav>
+
+<!-- QUICK ADD -->
+<section id="tab-add" class="active">
+  <div class="card yellow">
+    <h2>⚡ 快速记词 <span class="en">QUICK ADD</span></h2>
+    <p>打电话时卡住了？先记 2 秒：记中文想法或听到的英文，打完再补全。不要当场查，会打断聊天。</p>
+    <label>中文想法 / 听到的英文 *</label>
+    <input id="addInput" placeholder="例如：前锋 / forward / 我想说“他踢什么位置”">
+    <label>卡住的类型</label>
+    <select id="addStuck"><option value="speaking">🗣️ 说的时候卡住</option><option value="listening">👂 听的时候卡住</option><option value="manual">✏️ 平时记的</option></select>
+    <label>原句 / 语境（选填）</label>
+    <input id="addContext" placeholder="例如：What position does he play?">
+    <label>中文意思（选填，留空就先存着）</label>
+    <input id="addMeaning" placeholder="例如：位置">
+    <button class="btn blue" onclick="quickAdd()">💾 存进单词本</button>
+    <p class="muted" id="addMsg"></p>
+  </div>
+  <div class="card">
+    <h2>💡 怎么用最有效</h2>
+    <p>1️⃣ 卡住时只记一句话，不查词典。<br>2️⃣ 打完电话再补意思和例句。<br>3️⃣ 每天复习：先看中文，再想英文、说出来。</p>
+  </div>
+</section>
+
+<!-- WORDBOOK -->
+<section id="tab-book">
+  <div class="card blue">
+    <h2>📖 单词本 <span class="en">WORDBOOK</span></h2>
+    <input id="search" placeholder="🔍 搜英文 / 中文 / 例句…" oninput="renderBook()">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <select id="filterStuck" onchange="renderBook()" style="flex:1;min-width:140px;"><option value="">全部类型</option><option value="speaking">🗣️ 说卡住</option><option value="listening">👂 听卡住</option><option value="manual">✏️ 平时记的</option></select>
+      <select id="filterMastered" onchange="renderBook()" style="flex:1;min-width:140px;"><option value="">全部状态</option><option value="learning">正在学</option><option value="mastered">已掌握</option></select>
+    </div>
+  </div>
+  <div id="bookList"></div>
+</section>
+
+<!-- REVIEW -->
+<section id="tab-review">
+  <div class="card red">
+    <h2>🎤 复习 <span class="en">REVIEW</span></h2>
+    <p><strong>只练中译英！</strong>先看中文，再想英文、说出来。不要英译中，那是记阅读单词。</p>
+    <p>今天该复习：<strong id="dueCount">0</strong> 个</p>
+    <button class="btn" onclick="startReview('speak')">🗣️ 开口说</button>
+    <button class="btn blue" onclick="startReview('choose')">✅ 选英文</button>
+    <button class="btn orange" onclick="startReview('type')">⌨️ 打出英文</button>
+  </div>
+  <div class="card" id="reviewBox" style="display:none;">
+    <div class="bubble"><div class="zh" id="reviewZh"></div><div class="hint" id="reviewHint"></div></div>
+    <div id="reviewArea"></div>
+    <div id="reviewAnswer" class="answer" style="display:none;"></div>
+    <button class="btn" id="reviewNext" onclick="nextReview()" style="display:none;">下一个 ➡️</button>
+    <button class="btn small" onclick="speakCurrent()">🔊 朗读英文</button>
+  </div>
+  <div class="card" id="reviewDone" style="display:none;"><h2>🎉 今天复习完啦！</h2><p>太棒了，继续保持，明天再来！</p></div>
+</section>
+
+<!-- IMPORT -->
+<section id="tab-import">
+  <div class="card yellow">
+    <h2>📥 Discord 导入 <span class="en">IMPORT</span></h2>
+    <p>没有自动连接 Discord。把文字聊天记录或语音转写粘贴进来，我会挑出常出现的英文词，你勾选后再导进单词本。</p>
+    <label>粘贴 Discord 聊天记录 / 语音转写</label>
+    <textarea id="importText" placeholder="粘贴聊天记录，例如：What position does he play? He is a forward…"></textarea>
+    <button class="btn blue" onclick="extractWords()">🔍 提取候选词</button>
+    <div id="candidates" style="margin-top:12px;"></div>
+    <button class="btn" id="importBtn" onclick="importSelected()" style="display:none;">➕ 把选中的导进单词本</button>
+    <p class="muted" id="importMsg"></p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="tab-stats">
+  <div class="card blue">
+    <h2>📊 统计 <span class="en">STATS</span></h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">单词总数</div></div>
+      <div class="stat"><div class="num" id="statMastered">0</div><div class="lbl">已掌握</div></div>
+      <div class="stat"><div class="num" id="statDue">0</div><div class="lbl">今天待复习</div></div>
+      <div class="stat"><div class="num" id="statStreak">0</div><div class="lbl">连续打卡天数</div></div>
+    </div>
+    <p class="muted" style="margin-top:12px;">数据只存在你自己的浏览器里（localStorage），换设备不会同步。每天早上 8 点的邮件提醒在 Muse 里，GitHub Pages 版没有邮件功能。</p>
+    <button class="btn red" onclick="resetBook()">🗑️ 清空并恢复 7 个初始词</button>
+  </div>
+</section>
+
+<footer>口语单词本 · 复古美漫风 · 单文件静态版，可离线打开 · 数据存在本机浏览器</footer>
+</div>
+
+<script>
+var KEY = 'spoken-vocab-book-v1';
+var STREAK_KEY = 'spoken-vocab-streak-v1';
+var DEFAULT_WORDS = [
+  {id:1, term:'position', meaningZh:'位置', ipa:'/pəˈzɪʃ.ən/', exampleEn:'What position does he play in the team?', exampleZh:'他在队里踢什么位置？', stuckType:'speaking', context:'What position does he play?', mastered:false, nextReview:null, reviewCount:0},
+  {id:2, term:'forward', meaningZh:'前锋', ipa:'/ˈfɔːrwərd/', exampleEn:'He is a forward.', exampleZh:'他是前锋。', stuckType:'speaking', context:'He is a forward.', mastered:false, nextReview:null, reviewCount:0},
+  {id:3, term:'talk with', meaningZh:'和……交谈', ipa:'/tɔːk wɪð/', exampleEn:'I talk with my friend on Discord.', exampleZh:'我在 Discord 上和朋友聊天。', stuckType:'speaking', context:'I talk with my friend on Discord.', mastered:false, nextReview:null, reviewCount:0},
+  {id:4, term:'connect through', meaningZh:'通过……连接', ipa:'/kəˈnekt θruː/', exampleEn:'A VPN helps my computer connect through another place.', exampleZh:'VPN 帮我的电脑通过另一个地方连接。', stuckType:'listening', context:'A VPN helps my computer connect through another place.', mastered:false, nextReview:null, reviewCount:0},
+  {id:5, term:'blocked', meaningZh:'被封锁的；打不开的', ipa:'/blɑkt/', exampleEn:'Many people use it to open websites that are blocked.', exampleZh:'很多人用它打开被封锁的网站。', stuckType:'listening', context:'Many people use it to open websites that are blocked.', mastered:false, nextReview:null, reviewCount:0},
+  {id:6, term:'exhausted', meaningZh:'精疲力竭', ipa:'/ɪɡˈzɔːstɪd/', exampleEn:'I am so exhausted.', exampleZh:'我累坏了。', stuckType:'speaking', context:'I am so exhausted.', mastered:false, nextReview:null, reviewCount:0},
+  {id:7, term:'the first one and the second one', meaningZh:'第一部和第二部', ipa:'', exampleEn:'I only played the first one and the second one.', exampleZh:'我只玩了第一部和第二部。', stuckType:'manual', context:'I only played the first one and the second one.', mastered:false, nextReview:null, reviewCount:0}
+];
+function loadWords() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) { saveWords(DEFAULT_WORDS); return JSON.parse(JSON.stringify(DEFAULT_WORDS)); }
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : JSON.parse(JSON.stringify(DEFAULT_WORDS));
+  } catch (e) { return JSON.parse(JSON.stringify(DEFAULT_WORDS)); }
+}
+function saveWords(arr) { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {} }
+var words = loadWords();
+function todayStr() { return new Date().toISOString().slice(0,10); }
+function updateStreak() {
+  try {
+    var s = JSON.parse(localStorage.getItem(STREAK_KEY) || '{"streak":0,"last":""}');
+    var today = todayStr();
+    if (s.last === today) { return s.streak; }
+    var y = new Date(Date.now() - 86400000).toISOString().slice(0,10);
+    s.streak = (s.last === y) ? s.streak + 1 : 1;
+    s.last = today;
+    localStorage.setItem(STREAK_KEY, JSON.stringify(s));
+    return s.streak;
+  } catch (e) { return 1; }
+}
+var streak = updateStreak();
+function dueWords() {
+  var today = todayStr();
+  return words.filter(function(w){ return !w.mastered && (!w.nextReview || w.nextReview <= today); });
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function switchTab(name) {
+  document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.tab === name); });
+  document.querySelectorAll('section').forEach(function(s){ s.classList.toggle('active', s.id === 'tab-' + name); });
+  if (name === 'book') renderBook();
+  if (name === 'stats') renderStats();
+  if (name === 'review') renderDue();
+}
+document.querySelectorAll('nav button').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.tab); }); });
+function quickAdd() {
+  var input = document.getElementById('addInput').value.trim();
+  if (!input) { document.getElementById('addMsg').textContent = '先写点东西再保存哦！'; return; }
+  var isChinese = /[\u4e00-\u9fa5]/.test(input);
+  var w = {
+    id: Date.now(),
+    term: isChinese ? input : input,
+    meaningZh: document.getElementById('addMeaning').value.trim() || (isChinese ? input : '待补充'),
+    ipa: '', exampleEn: document.getElementById('addContext').value.trim() || '',
+    exampleZh: '', stuckType: document.getElementById('addStuck').value,
+    context: document.getElementById('addContext').value.trim(),
+    mastered: false, nextReview: null, reviewCount: 0
+  };
+  words.unshift(w); saveWords(words);
+  document.getElementById('addInput').value = ''; document.getElementById('addContext').value = ''; document.getElementById('addMeaning').value = '';
+  document.getElementById('addMsg').textContent = '✅ 已保存！去单词本里补意思和例句吧。';
+  renderDue(); renderBook();
+}
+function renderBook() {
+  var q = (document.getElementById('search').value || '').toLowerCase();
+  var fs = document.getElementById('filterStuck').value;
+  var fm = document.getElementById('filterMastered').value;
+  var list = words.filter(function(w){
+    if (fs && w.stuckType !== fs) return false;
+    if (fm === 'mastered' && !w.mastered) return false;
+    if (fm === 'learning' && w.mastered) return false;
+    if (q && (w.term + ' ' + w.meaningZh + ' ' + (w.exampleEn||'') + ' ' + (w.context||'')).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  var box = document.getElementById('bookList');
+  if (!list.length) { box.innerHTML = '<div class="card"><p>没有找到单词。试试换个关键词，或者去“快速记词”加一个。</p></div>'; return; }
+  box.innerHTML = list.map(function(w){
+    var typeLabel = w.stuckType === 'speaking' ? '🗣️ 说卡住' : (w.stuckType === 'listening' ? '👂 听卡住' : '✏️ 平时记的');
+    return '<div class="word' + (w.mastered ? ' mastered' : '') + '">' +
+      '<div class="term">' + escapeHtml(w.term) + '</div>' +
+      '<div class="ipa">' + escapeHtml(w.ipa || '') + '</div>' +
+      '<div class="mean">中文：' + escapeHtml(w.meaningZh || '待补充') + '</div>' +
+      (w.exampleEn ? '<div class="ex">📌 ' + escapeHtml(w.exampleEn) + (w.exampleZh ? '<br>' + escapeHtml(w.exampleZh) : '') + '</div>' : '') +
+      (w.context ? '<div class="muted">语境：' + escapeHtml(w.context) + '</div>' : '') +
+      '<div style="margin:8px 0;"><span class="tag">' + typeLabel + '</span>' + (w.mastered ? '<span class="tag mastered">✅ 已掌握</span>' : '<span class="tag">正在学</span>') + '</div>' +
+      '<button class="btn small blue" onclick="speak(' + JSON.stringify(w.term) + ')">🔊 朗读</button>' +
+      '<button class="btn small" onclick="toggleMastered(' + w.id + ')">' + (w.mastered ? '↩️ 取消掌握' : '✅ 标为已掌握') + '</button>' +
+      '<button class="btn small" onclick="editWord(' + w.id + ')">✏️ 编辑</button>' +
+      '<button class="btn small red" onclick="deleteWord(' + w.id + ')">🗑️ 删除</button>' +
+    '</div>';
+  }).join('');
+}
+function toggleMastered(id) {
+  var w = words.find(function(x){ return x.id === id; });
+  if (w) { w.mastered = !w.mastered; saveWords(words); renderBook(); renderDue(); }
+}
+function deleteWord(id) {
+  if (!confirm('确定删除这个词吗？')) return;
+  words = words.filter(function(x){ return x.id !== id; });
+  saveWords(words); renderBook(); renderDue();
+}
+function editWord(id) {
+  var w = words.find(function(x){ return x.id === id; });
+  if (!w) return;
+  var term = prompt('英文：', w.term); if (term === null) return;
+  var meaning = prompt('中文意思：', w.meaningZh); if (meaning === null) return;
+  var ex = prompt('英文例句：', w.exampleEn || ''); if (ex === null) return;
+  w.term = term.trim() || w.term; w.meaningZh = meaning.trim() || w.meaningZh; w.exampleEn = ex.trim();
+  saveWords(words); renderBook();
+}
+function renderDue() {
+  var n = dueWords().length;
+  document.getElementById('dueCount').textContent = n;
+  document.getElementById('dueBadge').textContent = n ? '(' + n + ')' : '';
+}
+var reviewQueue = [], reviewIdx = 0, reviewMode = 'speak', currentWord = null;
+function startReview(mode) {
+  reviewMode = mode;
+  reviewQueue = dueWords().slice();
+  if (!reviewQueue.length) reviewQueue = words.filter(function(w){ return !w.mastered; }).slice();
+  if (!reviewQueue.length) { document.getElementById('reviewDone').style.display = 'block'; document.getElementById('reviewBox').style.display = 'none'; return; }
+  reviewIdx = 0;
+  document.getElementById('reviewDone').style.display = 'none';
+  document.getElementById('reviewBox').style.display = 'block';
+  showReview();
+}
+function showReview() {
+  if (reviewIdx >= reviewQueue.length) {
+    document.getElementById('reviewBox').style.display = 'none';
+    document.getElementById('reviewDone').style.display = 'block';
+    renderDue(); return;
+  }
+  currentWord = reviewQueue[reviewIdx];
+  document.getElementById('reviewZh').textContent = currentWord.meaningZh || currentWord.term;
+  document.getElementById('reviewHint').textContent = (currentWord.context ? '语境：' + currentWord.context + '  ·  ' : '') + '第 ' + (reviewIdx + 1) + ' / ' + reviewQueue.length + ' 个';
+  document.getElementById('reviewAnswer').style.display = 'none';
+  document.getElementById('reviewNext').style.display = 'none';
+  var area = document.getElementById('reviewArea');
+  if (reviewMode === 'speak') {
+    area.innerHTML = '<p>先大声说出英文，再点揭晓。</p><button class="btn blue" onclick="revealAnswer()">👀 揭晓答案</button>';
+  } else if (reviewMode === 'choose') {
+    var opts = [currentWord.term];
+    var others = words.filter(function(w){ return w.id !== currentWord.id; }).map(function(w){ return w.term; });
+    while (opts.length < 4 && others.length) { opts.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]); }
+    opts.sort(function(){ return Math.random() - 0.5; });
+    area.innerHTML = opts.map(function(o){ return '<button class="opt" onclick="chooseAnswer(this,' + JSON.stringify(o) + ')">' + escapeHtml(o) + '</button>'; }).join('');
+  } else {
+    area.innerHTML = '<input id="typeAns" placeholder="打出英文…" autocomplete="off"><br><button class="btn blue" onclick="checkTyped()">✅ 检查</button><p class="muted">提示：首字母是 ' + escapeHtml((currentWord.term || '').charAt(0)) + '</p>';
+    var inp = document.getElementById('typeAns');
+    if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') checkTyped(); });
+  }
+}
+function revealAnswer() {
+  showAnswer(true);
+}
+function showAnswer(correct) {
+  var a = document.getElementById('reviewAnswer');
+  a.style.display = 'block';
+  a.innerHTML = '✅ 英文：<strong>' + escapeHtml(currentWord.term) + '</strong> ' + escapeHtml(currentWord.ipa || '') + '<br>📌 ' + escapeHtml(currentWord.exampleEn || '') + (currentWord.exampleZh ? '<br>' + escapeHtml(currentWord.exampleZh) : '');
+  document.getElementById('reviewNext').style.display = 'inline-block';
+  if (correct) markReviewed(true);
+}
+function chooseAnswer(btn, val) {
+  var correct = val.trim().toLowerCase() === currentWord.term.trim().toLowerCase();
+  document.querySelectorAll('.opt').forEach(function(b){ b.disabled = true; if (b.textContent.trim().toLowerCase() === currentWord.term.trim().toLowerCase()) b.classList.add('correct'); });
+  if (!correct) btn.classList.add('wrong');
+  showAnswer(correct);
+}
+function checkTyped() {
+  var v = (document.getElementById('typeAns').value || '').trim();
+  var correct = v.toLowerCase() === currentWord.term.trim().toLowerCase();
+  showAnswer(correct);
+}
+function markReviewed(correct) {
+  var w = words.find(function(x){ return x.id === currentWord.id; });
+  if (w) {
+    w.reviewCount = (w.reviewCount || 0) + 1;
+    var d = new Date(Date.now() + (correct ? 86400000 : 0));
+    w.nextReview = d.toISOString().slice(0,10);
+    saveWords(words);
+  }
+}
+function nextReview() { reviewIdx++; showReview(); }
+function speakCurrent() { if (currentWord) speak(currentWord.term); }
+var selectedCandidates = [];
+function extractWords() {
+  var text = document.getElementById('importText').value || '';
+  var stop = {the:1,a:1,an:1,and:1,or:1,but:1,if:1,so:1,to:1,of:1,in:1,on:1,at:1,for:1,with:1,by:1,from:1,is:1,are:1,was:1,were:1,be:1,been:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,can:1,could:1,should:1,i:1,you:1,he:1,she:1,we:1,they:1,it:1,my:1,your:1,his:1,her:1,our:1,their:1,this:1,that:1,these:1,those:1,not:1,no:1,yes:1,ok:1,okay:1,hi:1,hello:1,hey:1,am:1,me:1,him:1,us:1,them:1,what:1,when:1,where:1,who:1,why:1,how:1,there:1,here:1,just:1,like:1,got:1,get:1,go:1,going:1,come:1,see:1,know:1,think:1,yeah:1,oh:1,well:1,really:1,very:1,all:1,one:1,two:1};
+  var found = {};
+  (text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || []).forEach(function(w){
+    if (w.length >= 3 && !stop[w]) found[w] = (found[w] || 0) + 1;
+  });
+  var list = Object.keys(found).sort(function(a,b){ return found[b] - found[a]; }).slice(0, 40);
+  selectedCandidates = [];
+  var box = document.getElementById('candidates');
+  if (!list.length) { box.innerHTML = '<p>没提取到词。粘贴一段英文聊天记录再试试。</p>'; document.getElementById('importBtn').style.display = 'none'; return; }
+  box.innerHTML = '<p>点一下选中 / 取消：</p>' + list.map(function(w){
+    return '<span class="chip" onclick="toggleCandidate(this,' + JSON.stringify(w) + ')">' + escapeHtml(w) + ' ×' + found[w] + '</span>';
+  }).join('');
+  document.getElementById('importBtn').style.display = 'inline-block';
+  document.getElementById('importMsg').textContent = '';
+}
+function toggleCandidate(el, w) {
+  var i = selectedCandidates.indexOf(w);
+  if (i === -1) { selectedCandidates.push(w); el.classList.add('sel'); }
+  else { selectedCandidates.splice(i, 1); el.classList.remove('sel'); }
+}
+function importSelected() {
+  if (!selectedCandidates.length) { document.getElementById('importMsg').textContent = '先点几个词选中。'; return; }
+  var added = 0;
+  selectedCandidates.forEach(function(t){
+    if (words.some(function(w){ return w.term.toLowerCase() === t.toLowerCase(); })) return;
+    words.unshift({id: Date.now() + Math.random(), term: t, meaningZh: '待补充', ipa: '', exampleEn: '', exampleZh: '', stuckType: 'listening', context: '', mastered: false, nextReview: null, reviewCount: 0});
+    added++;
+  });
+  saveWords(words);
+  document.getElementById('importMsg').textContent = '✅ 已导入 ' + added + ' 个词，去单词本里补中文意思吧。';
+  selectedCandidates = [];
+  renderDue(); renderBook();
+}
+function renderStats() {
+  document.getElementById('statTotal').textContent = words.length;
+  document.getElementById('statMastered').textContent = words.filter(function(w){ return w.mastered; }).length;
+  document.getElementById('statDue').textContent = dueWords().length;
+  document.getElementById('statStreak').textContent = streak;
+}
+function resetBook() {
+  if (!confirm('确定清空并恢复 7 个初始词吗？')) return;
+  words = JSON.parse(JSON.stringify(DEFAULT_WORDS));
+  saveWords(words); renderBook(); renderDue(); renderStats();
+}
+renderBook(); renderDue(); renderStats();
+</script>
+</body>
+</html>
